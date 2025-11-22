@@ -1,0 +1,52 @@
+# Configuration for running a live SUMO simulation (scripts/run_sumo_simulation.py)
+
+device: null # 'cuda', 'cpu', or null to auto-detect
+
+# Configuration for the SUMO environment
+simulation:
+  # Whether to run with the SUMO GUI for visualization
+  use_gui: true
+  # Path to the SUMO configuration file (.sumocfg)
+  config_file: 'data_generation/sumo_scenario_simple/iteration_009.sumocfg' #<-- UPDATE THIS PATH
+  # Total number of steps to run the simulation
+  simulation_steps: 5400
+
+# Path to the trained World Model (the main prediction model)
+world_model:
+  checkpoint_path: 'results/training/train_20251122_130000/best_model.pth' #<-- UPDATE THIS PATH
+  # Dummy config for model instantiation (see actor_training.yaml for explanation)
+  dummy_config:
+    pathMaxLength_SegmentLight: 50
+    pathMaxLength_Segment: 50
+    num_segmentLight: 200
+    num_segments: 150
+    window_width: 9
+    horizon: 7
+    architecture: {}
+
+# Path and config for the trained Actor-Critic agent
+agent:
+  checkpoint_path: 'results/actor_training/actor_train_20251122_140000/actor_model_episode_10.pth' #<-- UPDATE THIS PATH
+  num_actions: 7
+  # The following config should match the one used for training the actor
+  ac_act: 'elu'
+  ac_norm: 'none'
+  ac_dropout: 0.0
+  ac_input_h: false
+  ac_h_norm: 'none'
+  actor_dims: [64, 64]
+  critic_dims: [64, 64]
+  # Other agent params are not needed for inference but are kept for consistency
+  actor_lr: 0.0003
+  actor_eps: 0.00001
+  actor_wd: 0.0
+  actor_grad_clip: 100.0
+  critic_lr: 0.0003
+  critic_eps: 0.00001
+  critic_wd: 0.0
+  critic_grad_clip: 100.0
+  critic_target_interval: 1
+  env_discount_lambda: 0.95
+  ac_normalize_advantages: true
+  actor_entropy_coef: 0.01
+  actor_entropy_threshold: 0.1

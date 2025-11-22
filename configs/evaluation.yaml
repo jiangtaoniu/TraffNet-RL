@@ -1,0 +1,31 @@
+# Configuration for model evaluation (scripts/evaluate_model.py)
+
+# Evaluation-specific settings
+evaluation:
+  device: null # 'cuda', 'cpu', or null to auto-detect
+  batch_size: 1
+
+  # Path to the specific model checkpoint to evaluate.
+  # This should point to a .pkl or .pth file saved during training.
+  # Example: 'results/training/train_20251122_120000/best_model.pth'
+  model_checkpoint_path: 'results/training/train_20251122_130000/best_model.pth' #<-- IMPORTANT: UPDATE THIS PATH
+
+  # Number of segments in the graph. This is needed by the evaluation function.
+  # This should be derived from the data, but is kept here for consistency with original script.
+  num_segments: 150 # Placeholder value, update with the actual number.
+
+
+# Model configuration (should match the trained model)
+model:
+  window_width: 9   # Input sequence length
+  horizon: 7        # Output sequence length (prediction horizon)
+
+
+# Data loading configuration
+data:
+  base_dir: '.'
+  processed_data_dir: 'data/processed'
+  # The number of samples to use from the test split
+  test:
+    num_samples: 40
+

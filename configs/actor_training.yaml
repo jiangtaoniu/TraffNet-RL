@@ -1,0 +1,59 @@
+# Configuration for the Actor-Critic training phase (scripts/train_actor.py)
+
+device: null # 'cuda', 'cpu', or null to auto-detect
+
+paths:
+  output_dir: 'results/actor_training'
+
+# Configuration for loading the pre-trained world model (the main prediction model)
+world_model:
+  # Root directory where the main training runs are saved
+  checkpoint_root: 'results/training'
+  # The config below is a DUMMY config needed to instantiate the world model
+  # before loading its state dict. This is a workaround. In a perfect system,
+  # the training script would save its config alongside the model.
+  # These values should match the config used to train the world model.
+  dummy_config:
+    pathMaxLength_SegmentLight: 50 # Placeholder, should be determined from data
+    pathMaxLength_Segment: 50    # Placeholder
+    num_segmentLight: 200        # Placeholder
+    num_segments: 150            # Placeholder
+    window_width: 9
+    horizon: 7
+    architecture: {}
+
+# Configuration for the dataset used to provide initial states
+data:
+  base_dir: '.'
+  processed_data_dir: 'data/processed'
+
+# RL Agent (Actor-Critic) configuration
+agent:
+  num_actions: 7
+  # From the original twm_actor_critic.py, these are needed
+  ac_act: 'elu' # Activation function
+  ac_norm: 'none'
+  ac_dropout: 0.0
+  ac_input_h: false # Whether to use the recurrent state 'h' as input
+  ac_h_norm: 'none'
+  actor_dims: [64, 64]
+  critic_dims: [64, 64]
+  actor_lr: 0.0003
+  actor_eps: 0.00001
+  actor_wd: 0.0
+  actor_grad_clip: 100.0
+  critic_lr: 0.0003
+  critic_eps: 0.00001
+  critic_wd: 0.0
+  critic_grad_clip: 100.0
+  critic_target_interval: 1 # How often to update target network. 1 = no target network (standard A2C)
+  env_discount_lambda: 0.95 # GAE lambda
+  ac_normalize_advantages: true
+  actor_entropy_coef: 0.01
+  actor_entropy_threshold: 0.1 # For entropy regularization
+
+# Actor training process configurations
+training:
+  episodes: 10
+  max_steps_per_episode: 100
+  save_interval: 5 # Save model every 5 episodes

@@ -1,0 +1,38 @@
+# Configuration for the model pre-training phase (scripts/pretrain_model.py)
+
+# Specify the device to use for training. 'cuda', 'cpu', or null to auto-detect.
+device: null
+
+# Paths for input data and where to save results.
+paths:
+  # Path to the root of the raw dataset folders
+  raw_data_root: 'TraffNetWithLights/0_DataSets-TraffnetTSC-s'
+  # Path to the directory containing the processed data from the first pipeline
+  processed_data_dir: 'data/processed'
+  # Root directory to save the outputs of this training run (logs, models)
+  output_dir: 'results/pretraining'
+
+# Model-specific configurations
+model:
+  # The historical time window length for each input sample.
+  window_width: 9
+  # Architectural details for the PretrainRouteLearningModel
+  architecture:
+    # Add any specific model hyperparameters here if needed in the future
+    # e.g., hidden_dim: 128
+    pass
+
+# Data loading configurations
+data:
+  train:
+    start_idx: 0
+    num_samples: 80 # Corresponds to timestampsTrain in the old script
+  val:
+    start_idx: 80 # Must be train.start_idx + train.num_samples
+    num_samples: 20 # Corresponds to timestampsVal
+
+# Training process configurations
+training:
+  epochs: 10
+  batch_size: 16
+  learning_rate: 0.0001

@@ -1,0 +1,40 @@
+# Configuration for the main model training phase (scripts/train_model.py)
+
+device: null # 'cuda', 'cpu', or null to auto-detect
+
+paths:
+  base_dir: '.'
+  raw_data_root: 'TraffNetWithLights/0_DataSets-TraffnetTSC-s'
+  processed_data_dir: 'data/processed'
+  output_dir: 'results/training'
+
+# Model-specific configurations
+model:
+  window_width: 9   # Input sequence length
+  horizon: 7        # Output sequence length (prediction horizon)
+  architecture: {}  # Add model-specific hyperparams like hidden_dims if needed
+
+# Data loading configurations
+data:
+  # The number of samples to use from the processed data splits
+  train:
+    num_samples: 120
+  val:
+    num_samples: 30
+
+# Training process configurations
+training:
+  epochs: 10
+  batch_size: 6
+  learning_rate: 0.001
+  # Whether to try loading the latest model from the output_dir to resume
+  resume_training: true 
+
+  # Configuration for the dynamic loss balancer
+  loss_balancer:
+    # Initial estimates for the two task losses.
+    initial_flow_loss: 0.5
+    initial_wait_loss: 500.0
+    # Smoothing factor for the Exponential Moving Average (EMA).
+    # Higher value = more smoothing, slower adaptation.
+    ema_alpha: 0.9

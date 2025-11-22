@@ -1,0 +1,35 @@
+# Configuration for the data processing pipeline (scripts/process_data.py)
+
+# Defines the root directories for data.
+# All other paths will be relative to 'base_dir'.
+paths:
+  base_dir: '.'  # Assuming the script is run from the project root 'TraffnetWithTSC'
+  # The original project had a '0_DataSets-TraffnetTSC-s' folder.
+  # We look for the latest subfolder inside this root.
+  raw_data_root: 'TraffnetWithLights/0_DataSets-TraffnetTSC-s'
+  # Directory to save all processed data.
+  processed_data_dir: 'data/processed'
+
+# Configures the pipeline execution.
+pipeline:
+  # Total number of timesteps available in the raw data to process.
+  num_timesteps: 120 # Example: 2 minutes at 1Hz
+
+  # Specify which stages of the pipeline to run.
+  # This allows re-running specific parts without starting from scratch.
+  run_stages:
+    - build_base_topology
+    - generate_graph_sequence
+    - embed_features
+    - generate_samples
+
+  # Defines the size of the historical window for each training sample.
+  # This should match the model's expected input sequence length.
+  window_width: 9
+
+  # Defines how to split the generated samples into training, validation, and test sets.
+  # The numbers represent the count of samples for each set.
+  splits:
+    train: 80
+    val: 20
+    test: 10 # Total samples = 80 + 20 + 10 = 110. num_timesteps must be >= 110 + window_width.

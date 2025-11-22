@@ -1,0 +1,26 @@
+# IDE and OS files
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Data files - These are usually large and not versioned
+data/
+results/
+data_generation/sumo_scenario_simple/2_iterations_Path_Output/
+*.log
+
+# Python virtual environment
+venv/
+.venv/
+env/
+.env
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints

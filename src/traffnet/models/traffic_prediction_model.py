@@ -2,11 +2,11 @@ import torch.nn as nn
 import torch
 import dgl
 
-from TraffNetWithLights.model.InnerPathModel import InnerPathModel
-from TraffNetWithLights.model.InterPathModel import InterPathModel
-from TraffNetWithLights.model.RouteLearningModel import RouteLearningModel
-from TraffNetWithLights.model.TemperalGRU_sumosy import TemperalGRU_sumosy
-from TraffNetWithLights.model.SgementToLightModel import SegmentToLightModel
+from traffnet.models.intra_path_model import InnerPathModel
+from traffnet.models.inter_path_model import InterPathModel
+from traffnet.models.route_learning_model import RouteLearningModel
+from traffnet.models.temporal_gru_model import TemperalGRU_sumosy
+from traffnet.models.segment_to_light_model import SegmentToLightModel
 
 
 class PredTraffModel_sumosy(nn.Module):

@@ -24,3 +24,6 @@ env/
 
 # Jupyter notebooks checkpoints
 .ipynb_checkpoints
+
+# Local environment execution script
+start_claude_danger.bat

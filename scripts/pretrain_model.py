@@ -14,10 +14,6 @@ import yaml
 import torch
 from pathlib import Path
 
-# To allow imports from the 'src' directory
-import sys
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-
 from traffnet.training.pretrainer import Pretrainer
 
 def main(config_path: str):

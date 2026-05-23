@@ -15,10 +15,6 @@ import yaml
 import torch
 from pathlib import Path
 
-# To allow imports from the 'src' directory
-import sys
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-
 from traffnet.data.datasets import DataSetSumoSy, traffNet_collect_fn
 from traffnet.utils.eval_utils import evaluateTraff_sumosy
 from traffnet.models.traffic_prediction_model import PredTraffModel_sumosy # Needed to load the model

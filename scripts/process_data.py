@@ -19,10 +19,6 @@ import argparse
 import yaml
 from pathlib import Path
 
-# To allow imports from the 'src' directory
-import sys
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-
 from traffnet.data.graph_processing import (
     build_base_hetero_graph,
     generate_graph_sequence,

@@ -60,6 +60,11 @@ This project is built on **Python 3.11**, with core dependencies being **PyTorch
 
 👉 **[Click here for Detailed Installation Guide](install.md)**
 
+You can also install the package in editable mode locally:
+```bash
+pip install -e .
+```
+
 > **⚠️ Note**: Please select the installation commands corresponding to your hardware (NVIDIA GPU or CPU) to avoid CUDA version mismatches.
 
 ---
@@ -69,7 +74,7 @@ This project is built on **Python 3.11**, with core dependencies being **PyTorch
 Before training, you need to generate topology and traffic flow data based on the SUMO simulation.
 
 ### Step 1: Build Network & OD Demand
-Scripts are located in the `data_generation/` directory. Use the provided scripts to reconstruct the topology (including extending lanes, fixing turn logic, correcting signal phases) and generate traffic flow data.
+Scripts are located in the `tools/` directory. Use the provided scripts to reconstruct the topology (including extending lanes, fixing turn logic, correcting signal phases) and generate traffic flow data.
 
 ### Step 2: Generate Graph Data
 

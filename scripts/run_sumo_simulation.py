@@ -25,9 +25,6 @@ import yaml
 from pathlib import Path
 import torch
 
-# Add project root to system path
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-
 # Import models and utilities
 from traffnet.models.actor_critic import ActorCritic
 from traffnet.models.traffic_prediction_model import PredTraffModel_sumosy

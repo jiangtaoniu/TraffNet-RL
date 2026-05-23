@@ -29,7 +29,7 @@ The core contributions of this framework include:
 
 The architecture of TraffNet-RL deeply integrates graph representation learning with temporal forecasting. As shown in the figure below, the framework consists of four tightly coupled modules, processing information from micro-level feature extraction to macro-level decision making.
 
-![TraffNet-RL Architecture](figures/figure2.png)
+![TraffNet-RL Architecture](figures/model_architecture.png)
 
 ### 🔍 Module Details
 

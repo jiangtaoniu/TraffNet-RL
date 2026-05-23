@@ -29,7 +29,7 @@
 
 TraffNet-RL 的架构将图表示学习与时序预测深度融合。本框架包含四个紧密耦合的模块，它们处理从微观特征提取到宏观决策制定的各类信息。
 
-![TraffNet-RL Architecture](figures/figure2.png)
+![TraffNet-RL Architecture](figures/model_architecture.png)
 
 ### 🔍 模块详情
 

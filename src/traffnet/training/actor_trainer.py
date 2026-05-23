@@ -193,4 +193,4 @@ class ActorTrainer:
             #     # Placeholder for metrics
             #     # metrics = self.agent.optimize(z, h, a, r, g, d, weights)
 
-            print(f
+            print(f"Episode {episode+1} completed.")

@@ -6,22 +6,22 @@
 import pandas as pd
 import os
 
-# 定义文件路径
-segment_file_path = "5_traffic_pathSegment_mapping.csv"  # 待处理的文件
-light_connections_path = "4_traffic_light_connections.csv"  # 信号灯映射文件
+# Define file paths
+segment_file_path = "5_traffic_pathSegment_mapping.csv"  # File to process
+light_connections_path = "4_traffic_light_connections.csv"  # Traffic light mapping file
 
-# 读取数据
+# Read data
 try:
     segment_df = pd.read_csv(segment_file_path)
     light_connections_df = pd.read_csv(light_connections_path)
 except Exception as e:
-    print(f"文件读取失败: {e}")
+    print(f"Failed to read file: {e}")
     exit(1)
 
-# 创建Light与LightID的映射
+# Create Light to LightID mapping
 light_to_id = dict(zip(light_connections_df['Light'], light_connections_df['LightID']))
 
-# 创建路段和路段ID的映射
+# Create segment to segment ID mapping
 segment_to_id = {}
 for _, row in segment_df.iterrows():
     segment = row['Segment']
@@ -29,10 +29,10 @@ for _, row in segment_df.iterrows():
     if segment not in segment_to_id:
         segment_to_id[segment] = segment_id
 
-# 存储处理过的路径，避免重复处理相同的路径
+# Store processed paths to avoid reprocessing the same path
 processed_paths = {}
 
-# 存储新数据
+# Store new data
 new_rows = []
 
 for _, row in segment_df.iterrows():
@@ -40,21 +40,21 @@ for _, row in segment_df.iterrows():
     path = row['Path']
     complete_path = row['CompletePath']
 
-    # 如果路径已经处理过，跳过
+    # If the path has already been processed, skip
     if path_id in processed_paths:
         continue
 
-    # 标记为已处理
+    # Mark as processed
     processed_paths[path_id] = True
 
-    # 处理CompletePath，分割为单独的元素
+    # Process CompletePath, split into individual elements
     elements = complete_path.split()
 
-    # 遍历每个元素，重建表格
+    # Iterate through each element, reconstruct the table
     order_info = 0
     for element in elements:
-        if len(element) == 4:  # 如果是路段
-            segment_id = segment_to_id.get(element, -1)  # 从映射中查找路段ID
+        if len(element) == 4:  # If it's a segment
+            segment_id = segment_to_id.get(element, -1)  # Look up segment ID from mapping
             new_rows.append({
                 'PathID': path_id,
                 'SegmentID': segment_id,
@@ -66,42 +66,42 @@ for _, row in segment_df.iterrows():
                 'Light': -1,
                 'Path': path
             })
-        elif len(element) == 2:  # 如果是信号灯
-            # 查找信号灯ID
+        elif len(element) == 2:  # If it's a traffic light
+            # Look up traffic light ID
             light_id = light_to_id.get(element)
-            if light_id is None:  # 如果找不到LightID，输出警告信息
-                print(f"警告：信号灯 '{element}' 未在 4_traffic_light_connections.csv 中找到对应的 LightID")
-                light_id = -1  # 设置为默认值
+            if light_id is None:  # If LightID cannot be found, output warning message
+                print(f"Warning: Traffic light '{element}' not found in 4_traffic_light_connections.csv to match LightID")
+                light_id = -1  # Set to default value
 
             new_rows.append({
                 'PathID': path_id,
-                'SegmentID': -1,  # 路段ID应为-1
+                'SegmentID': -1,  # Segment ID should be -1
                 'LightID': light_id,
                 'OrderInfo': order_info,
                 'ElementType': 'Light',
                 'CompletePath': complete_path,
-                'Segment': -1,  # 路段应为-1
+                'Segment': -1,  # Segment should be -1
                 'Light': element,
                 'Path': path
             })
         else:
-            print(f"未知的元素类型：{element}")
+            print(f"Unknown element type: {element}")
             continue
 
-        # 更新OrderInfo
+        # Update OrderInfo
         order_info += 1
 
-# 创建新的DataFrame
+# Create a new DataFrame
 new_segment_df = pd.DataFrame(new_rows)
 
-# 调整列的顺序
+# Adjust column order
 column_order = ['PathID', 'SegmentID', 'LightID', 'OrderInfo', 'ElementType', 'CompletePath', 'Segment', 'Light', 'Path']
 new_segment_df = new_segment_df[column_order]
 
-# 保存结果
+# Save results
 output_file_path = "5_traffic_pathSegment_mapping_processed.csv"
 try:
     new_segment_df.to_csv(output_file_path, index=False)
-    print(f"文件已处理完成并保存到 {output_file_path}")
+    print(f"File processing complete and saved to {output_file_path}")
 except Exception as e:
-    print(f"文件保存失败: {e}")
+    print(f"Failed to save file: {e}")

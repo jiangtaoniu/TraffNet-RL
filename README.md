@@ -1,4 +1,3 @@
-
 # TraffNet-RL: Heterogeneous Graph-based Model-Based Reinforcement Learning for Multi-Intersection Traffic Signal Control
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -6,6 +5,8 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1.0-ee4c2c)](https://pytorch.org/)
 [![DGL](https://img.shields.io/badge/DGL-2.2.1-green)](https://www.dgl.ai/)
 [![SUMO](https://img.shields.io/badge/Simulator-SUMO-blueviolet)](https://eclipse.dev/sumo/)
+
+[查看中文文档](README_zh.md)
 
 > **Heterogeneous Graph-based Model-Based Reinforcement Learning for Multi-Intersection Traffic Signal Control**
 
@@ -65,69 +66,27 @@ This project is built on **Python 3.11**, with core dependencies being **PyTorch
 
 ## 📂 Data Preparation
 
-Before training, you need to generate topology and traffic flow data based on the SUMO simulation (Shenyang Real-world Scenario).
+Before training, you need to generate topology and traffic flow data based on the SUMO simulation.
 
 ### Step 1: Build Network & OD Demand
-Scripts are located in the `SUMO_Data/TraffnetTSC-s/` directory:
-
-```bash
-cd SUMO_Data/TraffnetTSC-s
-
-# 1. Topology Reconstruction: Extend lanes, fix turn logic, correct signal phases
-python 1_createRoadNetworkStructure/1_insertThreeLanes.py
-python 1_createRoadNetworkStructure/2_InsertLaneTurnWithNotTurn_o1.py
-python 1_createRoadNetworkStructure/3_fixLightPhase.py
-
-# 2. Flow Generation: Generate TAZ & OD matrices, run DUA (Dynamic User Assignment)
-python 2_createTrafficDataWithTAZ/1_getTripFileWithManyCar.py
-python 2_createTrafficDataWithTAZ/2_getRouFIle.py
-````
+Scripts are located in the `data_generation/` directory. Use the provided scripts to reconstruct the topology (including extending lanes, fixing turn logic, correcting signal phases) and generate traffic flow data.
 
 ### Step 2: Generate Graph Data
 
-Run the initial simulation to convert SUMO `.xml` data streams into CSV/Bin formats readable by the GNN:
-
-```bash
-# Return to project root
-cd ../../TraffNetWithLights
-python _5_actorSelectActionOnSUMO/_0_createTrafficDataWithTAZ/getSimulationWithActor.py
-```
+Run the initial simulation workflow to convert SUMO-based streams into standard inputs suitable for Graph Neural Networks.
 
 -----
 
 ## ⚡ Quick Start
 
-To improve experimental efficiency, we provide an industrial-grade automation script (`3_parellel_run.py`) that supports multi-process parallel handling of the entire pipeline.
+For parallel running and automation, we supply a master entry point. You can execute the entire pipeline to extract features, run pre-training tasks, and proceed to train the reinforcement learning Actor.
 
 ```bash
-cd TraffNetWithLights/0_automate_scripts
-python 3_parellel_run.py
+python scripts/run_sumo_simulation.py
+# Or use other provided scripts to initiate your flow, for instance:
+# python scripts/train_model.py
+# python scripts/train_actor.py
 ```
-
-**This script automatically executes the three-stage training pipeline:**
-
-1.  **Graph Construction**: Builds temporal heterogeneous graph sequences from raw data.
-2.  **Pre-training**: Pre-trains the path selection auxiliary task.
-3.  **World Model Training**: Trains the TraffNet-TSC environment model to predict flow and waiting time.
-4.  **Policy Optimization**: Trains the Actor-Critic agent within the learned world model.
-
------
-
-## 📊 Experiments (SOTA Performance)
-
-In high-fidelity simulation experiments based on a real-world urban network (Shenyang, China), TraffNet-RL achieved State-of-the-Art performance across key indicators (Mean ± Std over 5 seeds).
-
-| Category | Method | Travel Time (s) ↓ | Waiting Time (s) ↓ | Throughput (veh/h) ↑ |
-| :--- | :--- | :--- | :--- | :--- |
-| **Traditional** | Fixed-Time | 240.56 ± 0.00 | 110.43 ± 0.00 | 4832 ± 0.00 |
-| **MF-RL** | H-PPO | 190.18 ± 2.95 | 74.33 ± 2.54 | 5654 ± 142 |
-| **MBRL** | DreamerV3 | 184.05 ± 2.60 | 70.53 ± 2.21 | 5887 ± 121 |
-| **Ours** | **TraffNet-RL** | **177.35 ± 2.25** | **65.91 ± 2.05** | **6130 ± 105** |
-
-**Results Analysis:**
-
-  * **Sample Efficiency**: Our method converges significantly faster than model-free baselines (H-PPO) and general MBRL methods (DreamerV3).
-  * **Ablation Study**: Removing key components like GAT, BiGRU, or the entropy regularization term leads to performance degradation, validating the necessity of our architecture.
 
 -----
 
@@ -148,4 +107,3 @@ If you find this work helpful for your research, please consider citing our pape
 
 If you have any questions, please feel free to open an issue or contact the authors.
 
-```

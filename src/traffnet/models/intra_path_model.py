@@ -3,11 +3,11 @@ from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 
 class InnerPathModel(nn.Module):
     """
-    路径内部特征提取模型。
+    Intra-path feature extraction model.
 
-    本模块旨在将一条路径视为一个节点序列（例如，路段-信号灯-路段-...），
-    并使用一个双向GRU（Bidirectional GRU）来捕获该序列内部的上下文依赖关系。
-    它能够处理一个批次中不同长度的路径序列。
+    This module treats a path as a sequence of nodes (e.g., segment-traffic light-segment-...),
+    and uses a Bidirectional GRU to capture the contextual dependencies within the sequence.
+    It can handle path sequences of varying lengths in a batch.
     """
     def __init__(self,
                  seq_dim,
@@ -15,13 +15,13 @@ class InnerPathModel(nn.Module):
                  num_layers,
                  pathMaxLength_SegmentLight):
         """
-        初始化InnerPathModel。
+        Initialize InnerPathModel.
 
         Args:
-            seq_dim (int): 输入序列中每个元素的特征维度。
-            hidden_size (int): GRU的隐藏层维度。
-            num_layers (int): GRU的层数。
-            pathMaxLength_SegmentLight (int): 预设的路径最大长度，用于输出填充。
+            seq_dim (int): Feature dimension of each element in the input sequence.
+            hidden_size (int): Hidden layer size of the GRU.
+            num_layers (int): Number of GRU layers.
+            pathMaxLength_SegmentLight (int): Maximum path length for output padding.
         """
         super(InnerPathModel, self).__init__()
         self.in_size = seq_dim
@@ -32,32 +32,32 @@ class InnerPathModel(nn.Module):
         self.gru = nn.GRU(input_size=seq_dim,
                           hidden_size=hidden_size,
                           num_layers=num_layers,
-                          batch_first=True,  # 输入和输出张量的第一维是batch_size
+                          batch_first=True,  # The first dimension of input and output tensors is batch_size
                           bias=True,
-                          bidirectional=True)  # 使用双向GRU以捕获前后文信息
+                          bidirectional=True)  # Use bidirectional GRU to capture forward and backward context
 
     def forward(self, seq, lengths):
         """
-        模型的前向传播。
+        Forward propagation of the model.
 
         Args:
-            seq (Tensor): 输入的路径序列张量，形状为 (batch_size, seq_len, input_dim)。
-                          注意：这是一个经过填充（padding）的批次。
-            lengths (Tensor): 一个包含批次中每个序列实际长度的张量。
+            seq (Tensor): Input path sequence tensor of shape (batch_size, seq_len, input_dim).
+                          Note: This is a padded batch.
+            lengths (Tensor): Tensor containing the actual length of each sequence in the batch.
 
         Returns:
-            Tensor: GRU的输出序列，每个节点的特征都融合了其在路径中的上下文信息。
-                    形状为 (batch_size, seq_len, 2 * hidden_size)。
+            Tensor: GRU output sequence where each node's features are fused with its context in the path.
+                    Shape is (batch_size, seq_len, 2 * hidden_size).
         """
-        # 为了高效处理不同长度的序列并避免在填充部分进行无效计算，
-        # 我们使用pack_padded_sequence将批次数据“压紧”。
+        # To efficiently handle sequences of different lengths and avoid invalid computations
+        # on the padded parts, we use pack_padded_sequence to "pack" the batch data.
         package = pack_padded_sequence(seq, lengths.cpu(), batch_first=True, enforce_sorted=False)
-        
-        # 将打包后的序列送入GRU。
+
+        # Feed the packed sequence into the GRU.
         results, _ = self.gru(package)
-        
-        # 使用pad_packed_sequence将GRU的输出序列“解压”并填充回原始的序列长度，
-        # 以便进行后续的批次操作。
+
+        # Use pad_packed_sequence to "unpack" the GRU output sequence and pad it back
+        # to the original sequence length for subsequent batch operations.
         outputs, lens = pad_packed_sequence(results,
                                             batch_first=True, total_length=seq.shape[1])
         return outputs

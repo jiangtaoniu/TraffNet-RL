@@ -1,4 +1,3 @@
-import sys
 import time
 import os
 from datetime import datetime
@@ -9,22 +8,22 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 
 # Import the custom modules: dataset classes, batch functions, models, utility functions
-from traffnet.data.pretrain_dataset import PreTrainRouteLearningDataset, collect_fn_preSelPath
-from traffnet.models.pretrainable_route_choice_model import PretrainRouteLearningModel
-from traffnet.utils.general_utils import getPathMaxSize
+from traffnet_rl.data.pretrain_dataset import PreTrainRouteLearningDataset, collect_fn_preSelPath
+from traffnet_rl.models.pretrainable_route_choice_model import PretrainRouteLearningModel
+from traffnet_rl.utils.general_utils import getPathMaxSize
 
-from traffnet.data.dataset import DataSetSumoSy, traffNet_collect_fn
-from traffnet.models.traffic_prediction_model import PredTraffModel_sumosy
+from traffnet_rl.data.dataset import DataSetSumoSy, traffnet_rl_collect_fn
+from traffnet_rl.models.traffic_prediction_model import PredTraffModel_sumosy
 
 
 # Get the current time and format as a string
 current_time = datetime.now().strftime('%Y%m%d_%H%M%S')  # Format as "YYYYMMDD_HHMMSS"
 
 HeteroGraph_NoFeatures_filePath = '1_DataForCreateTripGraphs/4_HeteroGraphSeq_WithFeatures/4_HeteroGraph_WithFeatures_0.bin'
-ODPath_mapping_filePath = '0_DataSets-TraffnetTSC-s/5_traffic_odPath_mapping.csv'
+ODPath_mapping_filePath = '0_DataSets-TraffNet-RL/5_traffic_odPath_mapping.csv'
 HeteroGraph_WithFeatures_filePath = '1_DataForCreateTripGraphs/4_HeteroGraphSeq_WithFeatures/4_HeteroGraph_WithFeatures_{}.bin'
 pathSelParams_filePath = f'2_PretrainRLModel_results/pretrainRLModel_{current_time}/'
-# TrainTraffNet_results_filePath = f'3_TrainTestModel_results/traffNet_{current_time}/'
+# train_results_filePath = f'3_TrainTestModel_results/TraffNet_RL_{current_time}/'
 
 # Set model training related parameters
 window_width = 9  # Window width of the input sequence
@@ -62,7 +61,7 @@ if graph_template is not None:
 # Get the maximum sequence length of the path node dictionary
 try:
     pathMaxLength_Segment, pathMaxLength_SegmentLight = getPathMaxSize(
-        pathNodeDictFileName="0_DataSets-TraffnetTSC-s/5_traffic_odPath_mapping.csv")
+        pathNodeDictFileName="0_DataSets-TraffNet-RL/5_traffic_odPath_mapping.csv")
 except Exception as e:
     print(f"Failed to get path max size: {e}")
     pathMaxLength_Segment, pathMaxLength_SegmentLight = 0, 0
@@ -205,10 +204,10 @@ print("\n--- Starting PredTraffModel_sumosy phase ---\n")
 current_time = datetime.now().strftime('%Y%m%d_%H%M%S')
 
 HeteroGraph_NoFeatures_filePath = '1_DataForCreateTripGraphs/2_HeteroGraph_NoFeatures/2_HeteroGraph_NoFeatures.bin'
-ODPath_mapping_filePath = '0_DataSets-TraffnetTSC-s/5_traffic_odPath_mapping.csv'
+ODPath_mapping_filePath = '0_DataSets-TraffNet-RL/5_traffic_odPath_mapping.csv'
 HeteroGraph_WithFeatures_filePath = '1_DataForCreateTripGraphs/5_BatchHeteroGraphSeq_WithFeatures/5_BatchHeteroGraph_WithFeatures_{}.bin'
 BatchSegmentFlow_filePath = '1_DataForCreateTripGraphs/5_BatchSegmentFlow/5_BatchSegmentFlow.npz'
-TrainTraffNet_results_filePath = f'3_TrainTestModel_results/traffNet_{current_time}/'
+train_results_filePath = f'3_TrainTestModel_results/TraffNet_RL_{current_time}/'
 weights_filepath = f'{pathSelParams_filePath}/pathSel.pth'
 
 print(f"pathMaxLength_Segment: {pathMaxLength_Segment}, pathMaxLength_SegmentLight: {pathMaxLength_SegmentLight}")
@@ -250,7 +249,7 @@ try:
         dataset=train_dataset,
         batch_size=batch_size,
         shuffle=True,
-        collate_fn=traffNet_collect_fn)
+        collate_fn=traffnet_rl_collect_fn)
     print('trainDataLoader is ok....')
 
     val_dataset = DataSetSumoSy(
@@ -266,7 +265,7 @@ try:
         dataset=val_dataset,
         batch_size=batch_size,
         shuffle=True,
-        collate_fn=traffNet_collect_fn)
+        collate_fn=traffnet_rl_collect_fn)
 
     # Define model, objective function, optimizer
     start_epoch = 0
@@ -343,10 +342,10 @@ try:
         val_loss = val_total_loss / len(val_dataloader)
         epoch_end_time = time.time()
 
-        if not os.path.exists(TrainTraffNet_results_filePath):
-            os.makedirs(TrainTraffNet_results_filePath)
+        if not os.path.exists(train_results_filePath):
+            os.makedirs(train_results_filePath)
 
-        with open(f'{TrainTraffNet_results_filePath}_lossInfo_horizon_{horizon}.txt', 'a') as f:
+        with open(f'{train_results_filePath}_lossInfo_horizon_{horizon}.txt', 'a') as f:
             f.write(
                 f"[epoch:{(epoch + start_epoch)} | train_total_loss:{train_total_loss},val_total_loss:{val_total_loss} | avgbatchTrainLoss:{train_loss},avgbatchValLoss:{val_loss} | time:{epoch_end_time - epoch_start_time}\n")
         print(
@@ -355,7 +354,7 @@ try:
         if min_val_total_loss > val_total_loss:
             current_time = datetime.now().strftime('%Y%m%d_%H%M%S')  # Format as "YYYYMMDD_HHMMSS"
 
-            torch.save(model, f'{TrainTraffNet_results_filePath}epoch_{epoch}_horizon_{horizon}_{current_time}.pkl')
+            torch.save(model, f'{train_results_filePath}epoch_{epoch}_horizon_{horizon}_{current_time}.pkl')
             min_val_total_loss = val_total_loss
 except Exception as e:
     print(f"Skipping pred traff dataset training due to missing files: {e}")

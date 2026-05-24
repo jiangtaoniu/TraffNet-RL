@@ -1,16 +1,14 @@
 """
 trainer.py
 
-Contains the main training engine for the TraffNet model.
+Contains the main training engine for the TraffNet-RL model.
 This trainer handles the multi-task learning problem of predicting both
 segment flow and waiting times, incorporating a dynamic loss balancing
 mechanism to ensure stable training.
 """
 
-import os
 import time
 from datetime import datetime
-import numpy as np
 import torch
 from torch.utils.data import DataLoader
 from dgl import load_graphs
@@ -19,13 +17,13 @@ from pathlib import Path
 from typing import Tuple
 
 # To be resolved after moving all files
-from traffnet.data.datasets import DataSetSumoSy, traffNet_collect_fn
-from traffnet.models.traffic_prediction_model import PredTraffModel_sumosy
-from traffnet.utils.general_utils import get_path_max_size
+from traffnet_rl.data.dataset import DataSetSumoSy, traffnet_rl_collect_fn
+from traffnet_rl.models.traffic_prediction_model import PredTraffModel_sumosy
+from traffnet_rl.utils.general_utils import getPathMaxSize
 
 class Trainer:
     """
-    Manages the main training and validation loop for the TraffNet model.
+    Manages the main training and validation loop for the TraffNet-RL model.
     """
     def __init__(self, config: dict, device: torch.device):
         self.config = config
@@ -53,6 +51,8 @@ class Trainer:
     class DynamicLossBalancer:
         """A helper class to manage dynamic loss scaling using EMA."""
         def __init__(self, initial_flow_loss, initial_wait_loss, alpha):
+            self.initial_flow_loss = initial_flow_loss
+            self.initial_wait_loss = initial_wait_loss
             self.avg_flow_loss = initial_flow_loss
             self.avg_wait_loss = initial_wait_loss
             self.alpha = alpha
@@ -83,8 +83,8 @@ class Trainer:
 
         base_graph = load_graphs(str(processed_data_dir / '1_base_topology' / 'base_graph.bin'))[0][0]
         
-        path_max_len_segment, path_max_len_segment_light = get_path_max_size(
-            latest_raw_folder / "5_traffic_odPath_mapping.csv"
+        path_max_len_segment, path_max_len_segment_light = getPathMaxSize(
+            str(latest_raw_folder / "5_traffic_odPath_mapping.csv")
         )
 
         model = PredTraffModel_sumosy(
@@ -127,7 +127,7 @@ class Trainer:
             window_width=self.config['model']['window_width'],
             horizon=self.config['model']['horizon'],
         )
-        train_loader = DataLoader(train_dataset, batch_size=self.train_cfg['batch_size'], shuffle=True, collate_fn=traffNet_collect_fn)
+        train_loader = DataLoader(train_dataset, batch_size=self.train_cfg['batch_size'], shuffle=True, collate_fn=traffnet_rl_collect_fn)
 
         val_dataset = DataSetSumoSy(
             dataset_type='val',
@@ -136,7 +136,7 @@ class Trainer:
             window_width=self.config['model']['window_width'],
             horizon=self.config['model']['horizon'],
         )
-        val_loader = DataLoader(val_dataset, batch_size=self.train_cfg['batch_size'], shuffle=False, collate_fn=traffNet_collect_fn)
+        val_loader = DataLoader(val_dataset, batch_size=self.train_cfg['batch_size'], shuffle=False, collate_fn=traffnet_rl_collect_fn)
         
         return train_loader, val_loader
 

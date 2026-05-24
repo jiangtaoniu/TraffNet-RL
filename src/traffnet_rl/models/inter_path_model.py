@@ -1,6 +1,7 @@
 import torch.nn as nn
 from dgl.utils import expand_as_pair
 import dgl.function as fn
+import dgl
 import torch
 
 class MessageFunc(nn.Module):

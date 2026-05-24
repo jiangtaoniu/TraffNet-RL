@@ -1,5 +1,4 @@
 import torch.nn as nn
-import dgl.function as fn
 
 class SegmentToLightAggregator(nn.Module):
     """

@@ -2,16 +2,16 @@ import torch.nn as nn
 import torch
 import dgl
 
-from traffnet.models.intra_path_model import InnerPathModel
-from traffnet.models.inter_path_model import InterPathModel
-from traffnet.models.route_learning_model import RouteLearningModel
-from traffnet.models.temporal_gru_model import TemperalGRU_sumosy
-from traffnet.models.segment_to_light_model import SegmentToLightModel
+from traffnet_rl.models.intra_path_model import InnerPathModel
+from traffnet_rl.models.inter_path_model import InterPathModel
+from traffnet_rl.models.route_learning_model import RouteLearningModel
+from traffnet_rl.models.temporal_gru_model import TemperalGRU_sumosy
+from traffnet_rl.models.segment_to_light_model import SegmentToLightModel
 
 
 class PredTraffModel_sumosy(nn.Module):
     """
-    Core implementation of the TraffNet prediction model.
+    Core implementation of the TraffNet-RL prediction model.
 
     Purpose:
     This model is designed for comprehensive traffic prediction by learning spatio-temporal

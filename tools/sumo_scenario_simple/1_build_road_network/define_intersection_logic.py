@@ -22,8 +22,8 @@ Workflow:
 import xml.etree.ElementTree as ET
 
 # Input and output file paths
-input_file_path = '1_TraffNetTSC-s-ThreeLanes.net.xml'
-output_file_path = '2_TraffNetTSC-s-ThreeLanes-InsertLaneTurnWithNotTurn.net.xml'
+input_file_path = '1_TraffNet-RL-ThreeLanes.net.xml'
+output_file_path = '2_TraffNet-RL-ThreeLanes-InsertLaneTurnWithNotTurn.net.xml'
 
 # Define a priority map for turn types.
 # The script will try to add turns in this order: straight, right, then left.

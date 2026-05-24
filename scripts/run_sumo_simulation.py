@@ -24,10 +24,11 @@ import sys
 import yaml
 from pathlib import Path
 import torch
+import dgl
 
 # Import models and utilities
-from traffnet.models.actor_critic import ActorCritic
-from traffnet.models.traffic_prediction_model import PredTraffModel_sumosy
+from traffnet_rl.models.actor_critic import ActorCritic
+from traffnet_rl.models.traffic_prediction_model import PredTraffModel_sumosy
 
 # Attempt to import TraCI, the SUMO API client
 try:

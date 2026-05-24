@@ -5,7 +5,6 @@ Contains the training engine for the pre-training phase of the
 Route Learning Model. The goal is to initialize the model weights
 by training on a simpler, proxy task before the main downstream task.
 """
-import os
 import time
 from datetime import datetime
 import torch
@@ -13,11 +12,12 @@ from torch.utils.data import DataLoader
 from dgl import load_graphs
 from tqdm import tqdm
 from pathlib import Path
+from typing import Tuple
 
 # Need to resolve imports from the new structure
-from traffnet.data.pretrain_dataset import PreTrainRouteLearningDataset, collect_fn_preSelPath
-from traffnet.models.pretrainable_route_choice_model import PretrainRouteLearningModel
-from traffnet.utils.general_utils import get_path_max_size # Assuming this function moves to utils
+from traffnet_rl.data.pretrain_dataset import PreTrainRouteLearningDataset, collect_fn_preSelPath
+from traffnet_rl.models.pretrainable_route_choice_model import PretrainRouteLearningModel
+from traffnet_rl.utils.general_utils import getPathMaxSize
 
 class Pretrainer:
     """
@@ -49,7 +49,7 @@ class Pretrainer:
             timestamps=train_cfg['num_samples'],
             window_width=self.config['model']['window_width'],
             start_idx=train_cfg['start_idx'],
-            graph_path_template=featured_graphs_path_template
+            HeteroGraph_WithFeatures_filePath=featured_graphs_path_template
         )
         train_dataloader = DataLoader(
             dataset=train_dataset,
@@ -63,7 +63,7 @@ class Pretrainer:
             timestamps=val_cfg['num_samples'],
             window_width=self.config['model']['window_width'],
             start_idx=val_cfg['start_idx'],
-            graph_path_template=featured_graphs_path_template
+            HeteroGraph_WithFeatures_filePath=featured_graphs_path_template
         )
         val_dataloader = DataLoader(
             dataset=val_dataset,
@@ -89,11 +89,11 @@ class Pretrainer:
         latest_raw_folder = sorted([f for f in raw_data_root.iterdir() if f.is_dir()])[-1]
         path_mapping_file = latest_raw_folder / "5_traffic_odPath_mapping.csv"
         
-        _, path_max_len_segment_light = get_path_max_size(path_mapping_file)
+        _, path_max_len_segment_light = getPathMaxSize(str(path_mapping_file))
 
         model = PretrainRouteLearningModel(
-            path_max_length=path_max_len_segment_light,
-            num_segments_lights=base_graph.num_nodes('segment') + base_graph.num_nodes('light'),
+            pathMaxLength=path_max_len_segment_light,
+            num_segments=base_graph.num_nodes('segment') + base_graph.num_nodes('light'),
             **model_cfg['architecture']
         ).to(self.device)
         print(model)

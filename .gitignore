@@ -10,6 +10,11 @@ __pycache__/
 *.pyc
 *.pyo
 
+# Python build/packaging artifacts
+*.egg-info/
+dist/
+build/
+
 # Data files - These are usually large and not versioned
 data/
 results/

@@ -2,24 +2,16 @@
 actor_trainer.py
 
 Contains the training engine for the Actor-Critic agent.
-This trainer uses a pre-trained "World Model" (the TraffNet predictive model)
+This trainer uses a pre-trained "World Model" (the TraffNet-RL predictive model)
 to simulate environment steps and trains the agent on this imagined experience.
 """
-import os
-import time
-import warnings
 from datetime import datetime
+import torch
 from pathlib import Path
 from typing import Tuple
-
-import pandas as pd
-import torch
 from torch.utils.data import DataLoader
-from tqdm import tqdm
 
-from traffnet.data.datasets import DataSetSumoSy, traffNet_collect_fn
-from traffnet.models.actor_critic import ActorCritic
-from traffnet.models.traffic_prediction_model import PredTraffModel_sumosy
+from traffnet_rl.models.actor_critic import ActorCritic
 
 
 class ActorTrainer:
@@ -41,7 +33,7 @@ class ActorTrainer:
         self.agent = self._initialize_agent().to(self.device)
 
     def _load_world_model(self) -> torch.nn.Module:
-        """Loads the pre-trained TraffNet model to be used as the environment."""
+        """Loads the pre-trained TraffNet-RL model to be used as the environment."""
         try:
             # Find the latest training run directory
             base_dir = Path(self.world_model_cfg['checkpoint_root'])
@@ -103,7 +95,7 @@ class ActorTrainer:
         #     window_width=self.world_model_cfg['dummy_config']['window_width'],
         #     horizon=self.world_model_cfg['dummy_config']['horizon'],
         # )
-        # return DataLoader(dataset, batch_size=batch_size, shuffle=False, collate_fn=traffNet_collect_fn)
+        # return DataLoader(dataset, batch_size=batch_size, shuffle=False, collate_fn=traffnet_rl_collect_fn)
         # Placeholder for dataloader preparation
         raise NotImplementedError("Dataloader preparation is a placeholder and needs actual implementation.")
 

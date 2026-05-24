@@ -13,9 +13,8 @@ Usage:
 import argparse
 import yaml
 import torch
-from pathlib import Path
 
-from traffnet.training.actor_trainer import ActorTrainer
+from traffnet_rl.training.actor_trainer import ActorTrainer
 
 def main(config_path: str):
     """

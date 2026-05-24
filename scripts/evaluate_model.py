@@ -15,9 +15,9 @@ import yaml
 import torch
 from pathlib import Path
 
-from traffnet.data.datasets import DataSetSumoSy, traffNet_collect_fn
-from traffnet.utils.eval_utils import evaluateTraff_sumosy
-from traffnet.models.traffic_prediction_model import PredTraffModel_sumosy # Needed to load the model
+from traffnet_rl.data.dataset import DataSetSumoSy, traffnet_rl_collect_fn
+from traffnet_rl.utils.eval_utils import evaluateTraff_sumosy
+from traffnet_rl.models.traffic_prediction_model import PredTraffModel_sumosy # Needed to load the model
 from torch.utils.data import DataLoader
 
 def main(config_path: str):
@@ -61,7 +61,7 @@ def main(config_path: str):
         test_dataset, 
         batch_size=eval_cfg['batch_size'], 
         shuffle=False, 
-        collate_fn=traffNet_collect_fn
+        collate_fn=traffnet_rl_collect_fn
     )
     print(f"Test dataloader ready with {len(test_loader)} batches.")
 

@@ -148,7 +148,7 @@ def modify_net_file(input_net_file, output_net_file):
 
 
 if __name__ == "__main__":
-    input_file = '0_TraffNetTSC-s.net.xml'
-    output_file = '1_TraffNetTSC-s-ThreeLanes.net.xml'
+    input_file = '0_TraffNet-RL.net.xml'
+    output_file = '1_TraffNet-RL-ThreeLanes.net.xml'
 
     modify_net_file(input_file, output_file)

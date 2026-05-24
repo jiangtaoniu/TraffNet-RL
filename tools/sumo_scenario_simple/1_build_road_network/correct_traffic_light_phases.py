@@ -25,8 +25,8 @@ Workflow:
 from xml.etree import ElementTree as ET
 
 # File paths
-file_path = '3_5_2TraffNetTSC-s-Completed-remove two segment-backup.net.xml'
-output_path = '3_TraffNetTSC-s-Completed.net.xml'
+file_path = '3_5_2TraffNet-RL-Completed-remove two segment-backup.net.xml'
+output_path = '3_TraffNet-RL-Completed.net.xml'
 
 # Load the XML file
 tree = ET.parse(file_path)

@@ -4,7 +4,6 @@
 
 
 import pandas as pd
-import os
 
 # Define file paths
 segment_file_path = "5_traffic_pathSegment_mapping.csv"  # File to process

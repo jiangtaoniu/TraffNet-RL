@@ -12,9 +12,8 @@ Usage:
 import argparse
 import yaml
 import torch
-from pathlib import Path
 
-from traffnet.training.pretrainer import Pretrainer
+from traffnet_rl.training.pretrainer import Pretrainer
 
 def main(config_path: str):
     """

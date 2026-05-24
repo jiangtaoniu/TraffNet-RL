@@ -11,16 +11,16 @@ This guide provides instructions for installing dependencies using Conda and Pip
 ## 1. Create a Conda Environment
 
 Ensure that Conda is installed. If not, download and install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Anaconda](https://www.anaconda.com/).  
-Run the following command to create a Conda environment named `TraffnetWithTSC311`:
+Run the following command to create a Conda environment named `TraffNetRL311`:
 
 ```bash
-conda create -n TraffnetWithTSC311 python=3.11 -y
+conda create -n TraffNetRL311 python=3.11 -y
 ```
 
 Activate the environment:
 
 ```bash
-conda activate TraffnetWithTSC311
+conda activate TraffNetRL311
 ```
 
 ---

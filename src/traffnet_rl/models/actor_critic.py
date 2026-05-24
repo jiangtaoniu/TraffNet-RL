@@ -5,8 +5,8 @@ import torch
 import torch.distributions as D
 from torch import nn
 
-from traffnet.models import nets
-from traffnet.utils import general_utils as utils
+from traffnet_rl.models import nets
+from traffnet_rl.utils import general_utils as utils
 
 
 class ActorCritic(nn.Module):
@@ -157,7 +157,7 @@ class ActorCritic(nn.Module):
         assert dones is None or utils.same_batch_shape([r, dones])
         assert utils.same_batch_shape_time_offset(values, r, 1)
         assert utils.check_no_grad(r, g, values, dones)
-        stopped_discounts = (g * (~dones).float()) if dones is not None else discounts
+        stopped_discounts = (g * (~dones).float()) if dones is not None else g
         delta = r + stopped_discounts * values[:, 1:] - values[:, :-1]
         advantages = torch.zeros_like(values)
         factors = stopped_discounts * self.config['env_discount_lambda']

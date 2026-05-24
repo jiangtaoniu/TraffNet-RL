@@ -4,7 +4,7 @@ process_data.py
 This script serves as the main entry point for the entire data processing pipeline.
 It reads a YAML configuration file to get all necessary parameters and then
 sequentially executes the four main stages of data processing defined in
-`traffnet.data.graph_processing`:
+`traffnet_rl.data.graph_processing`:
 
 1.  Build Base Topology
 2.  Generate Graph Sequence
@@ -14,12 +14,11 @@ sequentially executes the four main stages of data processing defined in
 Usage:
     python scripts/process_data.py --config configs/data_processing.yaml
 """
-import os
 import argparse
 import yaml
 from pathlib import Path
 
-from traffnet.data.graph_processing import (
+from traffnet_rl.data.graph_processing import (
     build_base_hetero_graph,
     generate_graph_sequence,
     embed_features_in_sequence,

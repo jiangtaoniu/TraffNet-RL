@@ -1,8 +1,9 @@
 import torch.nn as nn
 import torch
+import dgl
 
-from TraffNetWithLights.model.InnerPathModel import InnerPathModel
-from TraffNetWithLights.model.RouteLearningModel import RouteLearningModel
+from traffnet_rl.models.intra_path_model import InnerPathModel
+from traffnet_rl.models.route_learning_model import RouteLearningModel
 
 
 class PretrainRouteLearningModel(nn.Module):

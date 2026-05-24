@@ -10,16 +10,16 @@
 ## 1. 创建 Conda 环境
 
 请确保您的系统已安装 Conda。如果尚未安装，请先下载并安装 [Miniconda](https://docs.conda.io/en/latest/miniconda.html) 或 [Anaconda](https://www.anaconda.com/)。  
-运行以下命令创建名为 `TraffnetWithTSC311` 的 Conda 环境：
+运行以下命令创建名为 `TraffNetRL311` 的 Conda 环境：
 
 ```bash
-conda create -n TraffnetWithTSC311 python=3.11 -y
+conda create -n TraffNetRL311 python=3.11 -y
 ```
 
 激活环境：
 
 ```bash
-conda activate TraffnetWithTSC311
+conda activate TraffNetRL311
 ```
 
 ---

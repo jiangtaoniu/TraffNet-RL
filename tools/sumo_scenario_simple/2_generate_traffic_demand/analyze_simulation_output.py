@@ -29,7 +29,6 @@ Workflow:
     within the static segment information file are identified and removed.
 """
 import math
-import os
 import pandas as pd
 import traci
 import csv
@@ -37,7 +36,7 @@ import xml.etree.ElementTree as ET
 
 # --- 1. Configuration ---
 # Define paths for input files and output data directories
-NET_FILE = "0_TraffNetTSC-s-Completed.net.xml"
+NET_FILE = "0_TraffNet-RL-Completed.net.xml"
 TRIPS_FILE = "2_iterations_Path_Output\\009\\1_od_map.odtrips_009.rou.xml"
 CONFIG_FILE = "4_simulation.sumocfg"
 
@@ -302,7 +301,7 @@ def record_adjacency(writer):
                 edge_b_id = segment_id_map[edge_b]
                 writer.writerow([edge_a, edge_b, edge_a_id, edge_b_id])
 
-def record_segment_info(writer):
+def record_segment_info(writer, edge_data):
     """
     Records static properties for each road segment (edge), including the number of
     lanes, the speed limit, and the physical length.
@@ -467,7 +466,7 @@ while step < 7200:
     # Record dynamic data at each step.
     # Note: record_segment_info captures static properties. Repeated calls within the loop
     # are redundant and can be optimized by calling it once after all segments are identified.
-    record_segment_info(segment_info_writer)
+    record_segment_info(segment_info_writer, edge_data)
     od_count = record_od_count(step, od_writer)
     route_count = record_route_vehicle_count(step, route_writer)
     record_traffic_flow(step, traffic_writer)

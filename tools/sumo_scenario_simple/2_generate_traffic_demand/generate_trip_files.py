@@ -19,7 +19,7 @@ import random
 import os
 
 # --- Configuration ---
-net_file = "0_TraffNetTSC-s-Completed.net.xml"
+net_file = "0_TraffNet-RL-Completed.net.xml"
 taz_file = "1_map.taz.xml"
 od_matrix_file = "1_map.od"  # Output file for the Origin-Destination matrix in .od format
 trips_file = "1_od_map.odtrips.xml"
@@ -58,7 +58,7 @@ with open(taz_file, "w") as f:
         edge_id = edge.getID()
         f.write(f'    <tazSource id="{edge_id}" weight="1.00"/>\n')
         f.write(f'    <tazSink id="{edge_id}" weight="1.00"/>\n')
-        f.write(f'  </taz>\n')
+        f.write('  </taz>\n')
     f.write('</additional>\n')
 
 print(f"Successfully generated TAZ file: {taz_file}")
@@ -94,4 +94,4 @@ od2trips_command = f"od2trips -n {taz_file} -d {od_matrix_file} -o {trips_file}"
 print(f"Executing command: {od2trips_command}")
 os.system(od2trips_command)
 
-print(f"TAZ, OD matrix, and trip files have been successfully generated.")
+print("TAZ, OD matrix, and trip files have been successfully generated.")

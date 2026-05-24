@@ -25,7 +25,7 @@ import time
 SUMO_INSTALL_PATH = "D:/Environment/SUMO"
 
 # Input and output files
-net_file = "0_TraffNetTSC-s-Completed.net.xml"
+net_file = "0_TraffNet-RL-Completed.net.xml"
 trips_file = "1_od_map.odtrips.xml"
 output_base_dir = "2_iterations_Path_Output"
 log_file = os.path.abspath(os.path.join(output_base_dir, "dua_iterate.log"))

@@ -15,11 +15,10 @@ import torch
 import numpy as np
 from tqdm import tqdm
 import sys
-from matplotlib import pyplot as plt # Imported but not used in current functions
-from sklearn.metrics import mean_absolute_error, r2_score, mean_squared_error
+from sklearn.metrics import mean_absolute_error, mean_squared_error
 
 
-def evaluateTraffNet(dataloader, model, edgeNum: int, modelName: str):
+def evaluate_traffnet_rl(dataloader, model, edgeNum: int, modelName: str):
     """
     Evaluates the performance of a traffic prediction model using MAE and RMSE.
 

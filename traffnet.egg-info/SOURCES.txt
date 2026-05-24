@@ -1,8 +1,0 @@
-README.md
-pyproject.toml
-setup.py
-tests/test_imports.py
-traffnet.egg-info/PKG-INFO
-traffnet.egg-info/SOURCES.txt
-traffnet.egg-info/dependency_links.txt
-traffnet.egg-info/top_level.txt
